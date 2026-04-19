@@ -93,18 +93,26 @@ const Hero = () => {
           className="product-visual relative"
         >
            <div className="relative w-[320px] h-[380px] mx-auto tri-split-bg rounded-[12px] box-shadow-vibrant border-[4px] border-white flex flex-col items-center pt-10">
-              <div className="font-display font-black text-[42px] text-black tracking-tighter">SIPWELL</div>
-              <div className="mt-2 font-bold text-[12px] uppercase tracking-wider text-black/60">30 Sachets Variety Pack</div>
-              <div className="mt-auto mb-5 text-[10px] font-black opacity-80 uppercase tracking-[0.2em]">LEMON | GINGER | ORIGINAL</div>
+              <div className="absolute inset-0 z-0">
+                <img 
+                  src="https://images.unsplash.com/photo-1584305650812-7067d265e31c?auto=format&fit=crop&q=80&w=400" 
+                  alt="SipWell Box" 
+                  className="w-full h-full object-cover rounded-[8px] opacity-20 mix-blend-multiply"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              <div className="relative z-10 font-display font-black text-[42px] text-black tracking-tighter">SIPWELL</div>
+              <div className="relative z-10 mt-2 font-bold text-[12px] uppercase tracking-wider text-black/60">30 Sachets Variety Pack</div>
+              <div className="relative z-10 mt-auto mb-5 text-[10px] font-black opacity-80 uppercase tracking-[0.2em]">LEMON | GINGER | ORIGINAL</div>
               
               {/* Badge */}
-              <div className="absolute -top-5 -right-5 w-[80px] h-[80px] bg-white rounded-full flex flex-col items-center justify-center shadow-lg border-2 border-brand-text">
+              <div className="absolute -top-5 -right-5 w-[80px] h-[80px] bg-white rounded-full flex flex-col items-center justify-center shadow-lg border-2 border-brand-text z-20">
                 <span className="font-black text-2xl leading-none">9g</span>
                 <span className="text-[10px] font-bold">PROTEIN</span>
               </div>
 
               {/* Sachet Grid Placeholder */}
-              <div className="absolute -bottom-10 left-[-40px] flex gap-3">
+              <div className="absolute -bottom-10 left-[-40px] flex gap-3 z-30">
                  <div className="w-[100px] h-[140px] rounded-lg bg-brand-blue border-2 border-white shadow-lg flex flex-col items-center justify-between p-3 font-black text-[10px]">
                    <span>SIPWELL</span>
                    <div className="text-xl">🍃</div>
@@ -175,16 +183,16 @@ const HowTo = () => {
 
                 <div className="grid md:grid-cols-3 gap-12">
                     {[
-                        { step: "01", label: "Tear", desc: "Open a pocket sachet of your favorite flavor.", color: "bg-brand-blue" },
-                        { step: "02", label: "Pour", desc: "Add to 200ml of cold or room-temp water.", color: "bg-brand-yellow" },
-                        { step: "03", label: "Stir", desc: "Give it a quick stir. Watch it dissolve instantly.", color: "bg-brand-orange" }
+                        { step: "01", label: "Tear", desc: "Open a pocket sachet of your favorite flavor.", color: "bg-brand-blue", img: "https://images.unsplash.com/photo-1620912189865-1e8a33da4c5e?auto=format&fit=crop&q=80&w=500" }, // Hand opening/tearing sachet-like item
+                        { step: "02", label: "Pour", desc: "Add to 200ml of cold or room-temp water.", color: "bg-brand-yellow", img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&q=80&w=500" }, // Pouring liquid/powder into water
+                        { step: "03", label: "Stir", desc: "Give it a quick stir. Watch it dissolve instantly.", color: "bg-brand-orange", img: "https://images.unsplash.com/photo-1578911373434-0cb395d2cbfb?auto=format&fit=crop&q=80&w=500" } // Stirring a clear drink
                     ].map((step, idx) => (
                         <div key={idx} className="relative group">
-                            <div className={`aspect-square w-full rounded-[3rem] ${step.color} overflow-hidden flex items-center justify-center p-12 transition-transform duration-500 group-hover:-rotate-2 shadow-2xl`}>
+                            <div className={`aspect-square w-full rounded-[3rem] ${step.color} overflow-hidden shadow-2xl transition-transform duration-500 group-hover:-rotate-2 border-4 border-white`}>
                                 <img 
-                                    src={`https://picsum.photos/seed/sipwellstep${idx}/500/500`} 
+                                    src={step.img} 
                                     alt={step.label}
-                                    className="w-full h-full object-contain mix-blend-multiply opacity-80"
+                                    className="w-full h-full object-cover"
                                     referrerPolicy="no-referrer"
                                 />
                             </div>
@@ -221,9 +229,9 @@ const ProductSection = () => {
     const [activeFlavor, setActiveFlavor] = useState("Neutral");
 
     const nutrition = {
-        Neutral: { energy: "10 cal", protein: "9g", fat: "0g", sugar: "0g", sodium: "50mg" },
-        Lemon: { energy: "13 cal", protein: "9g", fat: "0g", sugar: "0.2g", sodium: "55mg" },
-        Ginger: { energy: "15 cal", protein: "9g", fat: "0g", sugar: "0.5g", sodium: "60mg" }
+        Neutral: { energy: "10 cal", protein: "9g", fat: "0g", sugar: "0g", sodium: "50mg", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800" },
+        Lemon: { energy: "13 cal", protein: "9g", fat: "0g", sugar: "0.2g", sodium: "55mg", img: "https://images.unsplash.com/photo-1568569350062-ebec3cd1e662?auto=format&fit=crop&q=80&w=800" },
+        Ginger: { energy: "15 cal", protein: "9g", fat: "0g", sugar: "0.5g", sodium: "60mg", img: "https://images.unsplash.com/photo-1599940824399-b883d03777a4?auto=format&fit=crop&q=80&w=800" }
     };
 
     return (
@@ -233,12 +241,12 @@ const ProductSection = () => {
                 <div className="sticky top-24 space-y-8">
                     <div className="relative aspect-square rounded-[3rem] bg-brand-bg overflow-hidden flex items-center justify-center border border-brand-card">
                         <img 
-                            src={`https://picsum.photos/seed/sipwell${activeFlavor}/800/800`} 
-                            alt={`${activeFlavor} Sachet`}
-                            className="w-4/5 h-4/5 object-contain"
+                            src={nutrition[activeFlavor as keyof typeof nutrition].img} 
+                            alt={`${activeFlavor} Ingredients`}
+                            className="w-full h-full object-cover"
                             referrerPolicy="no-referrer"
                         />
-                        <div className="absolute top-8 left-8 bg-brand-orange text-brand-text px-4 py-1.5 rounded-full text-xs font-black tracking-widest uppercase">
+                        <div className="absolute top-8 left-8 bg-brand-orange text-white px-4 py-1.5 rounded-full text-xs font-black tracking-widest uppercase shadow-lg">
                             Variety Pack — 30 Sachets
                         </div>
                     </div>
@@ -271,12 +279,14 @@ const ProductSection = () => {
                              Nutrition Facts <span className="text-brand-text/30 font-bold">— Per Sachet ({activeFlavor})</span>
                         </h4>
                         <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
-                            {Object.entries(nutrition[activeFlavor as keyof typeof nutrition]).map(([key, val]) => (
-                                <div key={key} className="bg-white p-4 rounded-xl shadow-sm border border-brand-text/5">
-                                    <div className="text-[10px] uppercase font-black tracking-widest text-brand-text/40 mb-1">{key}</div>
-                                    <div className="text-lg font-black">{val as string}</div>
-                                </div>
-                            ))}
+                            {Object.entries(nutrition[activeFlavor as keyof typeof nutrition])
+                                .filter(([key]) => key !== 'img')
+                                .map(([key, val]) => (
+                                    <div key={key} className="bg-white p-4 rounded-xl shadow-sm border border-brand-text/5">
+                                        <div className="text-[10px] uppercase font-black tracking-widest text-brand-text/40 mb-1">{key}</div>
+                                        <div className="text-lg font-black">{val as string}</div>
+                                    </div>
+                                ))}
                         </div>
                         <p className="mt-6 text-[10px] text-brand-text/40 uppercase font-black tracking-[0.2em] leading-relaxed">
                             Ingredients: Native Whey Protein, Natural Electrolytes, {activeFlavor === "Neutral" ? "None" : `Dried ${activeFlavor} Extract`}, Stevia Leaf. No fillers. No junk.
@@ -420,13 +430,13 @@ const OurStory = () => {
                 </div>
                 <div className="relative">
                     <img 
-                        src="https://picsum.photos/seed/pickleball/800/1000" 
+                        src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&q=80&w=800" 
                         alt="Seniors playing pickleball" 
-                        className="rounded-[4rem] shadow-2xl skew-y-2 hover:skew-y-0 transition-transform duration-1000"
+                        className="rounded-[4rem] shadow-2xl skew-y-2 hover:skew-y-0 transition-transform duration-1000 object-cover aspect-[4/5]"
                         referrerPolicy="no-referrer"
                     />
-                    <div className="absolute -bottom-10 -left-10 bg-brand-yellow p-8 rounded-[2.5rem] shadow-xl max-w-[240px] rotate-[-5deg]">
-                        <p className="font-black text-brand-text leading-tight text-xl italic">"Finally, a protein that doesn't feel like a chore."</p>
+                    <div className="absolute -bottom-10 -left-10 bg-brand-yellow p-8 rounded-[2.5rem] shadow-xl max-w-[240px] rotate-[-5deg] border-4 border-white">
+                        <p className="font-black text-brand-text leading-tight text-xl italic whitespace-normal">"Finally, a protein that doesn't feel like a chore."</p>
                     </div>
                 </div>
             </div>
