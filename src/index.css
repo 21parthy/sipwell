@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Arial", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Helvetica Neue", Arial, sans-serif;
+  
+  --color-brand-blue: #81D0F0;
+  --color-brand-yellow: #F0EB97;
+  --color-brand-orange: #FAB066;
+  --color-brand-text: #2D2D2D;
+  --color-brand-bg: #FAFAF7;
+  --color-brand-card: #F5F0E8;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-brand-text font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-extrabold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .hero-gradient {
+    background: linear-gradient(180deg, #81D0F0 0%, #FAFAF7 100%);
+  }
+
+  .shadow-brand-orange {
+    box-shadow: 0 4px 15px rgba(250, 176, 102, 0.3);
+  }
+
+  .box-shadow-vibrant {
+    box-shadow: 20px 30px 60px rgba(0,0,0,0.1);
+  }
+
+  .tri-split-bg {
+    background: linear-gradient(
+      to right,
+      #81D0F0 0%,
+      #81D0F0 33.33%,
+      #F0EB97 33.33%,
+      #F0EB97 66.66%,
+      #FAB066 66.66%,
+      #FAB066 100%
+    );
+  }
+}
